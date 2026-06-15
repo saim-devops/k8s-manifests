@@ -19,6 +19,21 @@ spec:
         image: nginx:latest
         ports:
         - containerPort: 80
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        livenessProbe:
+          httpGet:
+            Path: /
+            port: 80
+        readinessProbe:
+          httpGet:
+            Path: /
+            port: 8000
         volumeMounts:
         - mountPath: /var/www/html
           name: local-storage-pv

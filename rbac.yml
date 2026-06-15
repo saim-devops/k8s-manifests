@@ -1,0 +1,34 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: apache
+---
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager
+  namespace: apache
+rules:
+- apiGroups: [ "", "apps", "rbac.authorization.k8s.io", "batch", "autoscaling" ]
+  resources: [ "pods", "deployments", "roles", "rolebindings" ]
+  verbs: [ "get", "list", "watch", "create", "update", "patch", "delete", "apply" ]
+---
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: apache-user
+  namespace: apache
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager-binding
+  namespace: apache
+subjects:
+- kind: User
+  name: apache-user
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: apache-manager
+  apiGroup: rbac.authorization.k8s.io
